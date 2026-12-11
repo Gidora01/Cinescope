@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}
+  Delete review · Frame
+{% endblock %}
+{% block content %}
+  <div class="shell page narrow">
+    <a class="back-link" href="{{ object.movie.get_absolute_url }}">← {{ object.movie.title }}</a>
+    <h1>Delete your review?</h1>
+    <p class="lede">Your review of <strong>{{ object.movie.title }}</strong> will be removed permanently.</p>
+    <form method="post" class="actions">
+      {% csrf_token %}
+      <button class="button">Yes, delete</button>
+      <a class="button secondary" href="{% url 'write_review' object.movie.pk %}">Cancel</a>
+    </form>
+  </div>
+{% endblock %}

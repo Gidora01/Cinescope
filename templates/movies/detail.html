@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}
+  {{ movie.title }} · Frame
+{% endblock %}
+{% block content %}
+  <div class="detail-backdrop"
+       {% if movie.backdrop_url %}style="--backdrop:url('{{ movie.backdrop_url }}')"{% endif %}>
+  </div>
+  <div class="shell page detail-page">
+    <a class="back-link" href="{% url 'browse' %}">← Back to films</a>
+    <section class="detail-layout">
+      <div class="detail-poster">
+        {% if movie.poster_url %}
+          <img src="{{ movie.poster_url }}"
+               alt="{{ movie.title }} poster"
+               width="400"
+               height="600">
+        {% else %}
+          <div class="poster-placeholder">{{ movie.title }}</div>
+        {% endif %}
+      </div>
+      <div>
+        <p class="eyebrow">THE FRAME COLLECTION</p>
+        <h1>{{ movie.title }}</h1>
+        <div class="metadata">
+          <span>{{ movie.release_year }}</span>
+          <span>{{ movie.runtime }} minutes</span>
+          <span class="gold">★ {{ movie.editorial_rating }} editorial</span>
+        </div>
+        <div class="tags">
+          {% for genre in movie.genre_list %}
+            <a href="{% url 'browse' %}?genre={{ genre|urlencode }}">{{ genre }}</a>
+          {% endfor %}
+        </div>
+        <h2 class="small-heading">The story</h2>
+        <p class="synopsis">{{ movie.synopsis }}</p>
+        <dl>
+          <dt>Directed by</dt>
+          <dd>
+            {{ movie.director|default:"Unknown" }}
+          </dd>
+          <dt>Starring</dt>
+          <dd>
+            {{ movie.cast_list|join:', ' }}
+          </dd>
+        </dl>
+        <div class="actions">
+          <a class="button" href="{% url 'write_review' movie.pk %}">Write a review ↗</a>
+          {% if user.is_authenticated %}
+            <form method="post" action="{% url 'toggle_watchlist' movie.pk %}">
+              {% csrf_token %}
+              <button class="button secondary">
+                {% if saved %}
+                  ✓ In your watchlist · Remove
+                {% else %}
+                  + Add to watchlist
+                {% endif %}
+              </button>
+            </form>
+          {% else %}
+            <a class="button secondary"
+               href="{% url 'login' %}?next={{ movie.get_absolute_url|urlencode }}">+ Add to watchlist</a>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+    <section class="community-layout">
+      <div>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">AFTER THE CREDITS</p>
+            <h2>Community reviews</h2>
+          </div>
+        </div>
+        {% for review in reviews %}
+          {% include "movies/_review.html" %}
+        {% empty %}
+          <div class="empty">No reviews yet. Share the first perspective on this film.</div>
+        {% endfor %}
+      </div>
+      <aside class="rating-panel">
+        <p class="eyebrow">COMMUNITY SCORE</p>
+        <p class="big-score">
+          ★
+          {% if movie.user_rating %}
+            {{ movie.user_rating|floatformat:1 }}
+          {% else %}
+            —
+          {% endif %}
+          <small>/10</small>
+        </p>
+        <p class="muted">{{ movie.review_count }} review{{ movie.review_count|pluralize }}</p>
+        {% if mood %}
+          <div class="mood-summary">
+            <p class="eyebrow">AI REVIEW MOOD</p>
+            <p>{{ mood.verdict }}</p>
+            <small>😊 {{ mood.percent.positive }}% · 😐 {{ mood.percent.neutral }}% · 😞 {{ mood.percent.negative }}%</small>
+          </div>
+        {% endif %}
+        {% for row in breakdown %}
+          <div class="rating-row">
+            <span>{{ row.rating }}</span><meter min="0"
+                                                max="100"
+                                                value="{{ row.percent }}"
+                                                aria-label="{{ row.rating }} stars: {{ row.count }} reviews"></meter><small>{{ row.count }}</small>
+          </div>
+        {% endfor %}
+      </aside>
+    </section>
+  </div>
+{% endblock %}

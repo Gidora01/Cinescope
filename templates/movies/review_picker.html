@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}
+  Write a review · Frame
+{% endblock %}
+{% block content %}
+  <div class="shell page">
+    <p class="eyebrow">AFTER THE CREDITS</p>
+    <h1>Every film starts a conversation<span class="gold">.</span></h1>
+    <p class="lede">Choose a film, give it a score from 1 to 10, and share your perspective. You can update your review any time.</p>
+    {% if not user.is_authenticated %}
+      <div class="notice">
+        <strong>A perspective worth sharing.</strong> Browse the films below. Sign in when you're ready to publish your review. <a href="{% url 'login' %}?next={% url 'review_picker' %}">Sign in ↗</a>
+      </div>
+    {% endif %}
+    <form method="get" class="filter-form">
+      <label class="search-label">
+        Find the film you watched
+        <input type="search"
+               name="q"
+               value="{{ query }}"
+               placeholder="Search by title…">
+      </label>
+      <button class="button">Search films ↗</button>
+    </form>
+    <div class="review-picker-grid">
+      {% for movie in movies %}
+        <article class="pick-card">
+          <a href="{{ movie.get_absolute_url }}">
+            {% if movie.poster_url %}
+              <img src="{{ movie.poster_url }}"
+                   alt="{{ movie.title }} poster"
+                   loading="lazy"
+                   width="100"
+                   height="150">
+            {% else %}
+              <div class="poster-placeholder">{{ movie.title }}</div>
+            {% endif %}
+          </a>
+          <div>
+            <p class="eyebrow">{{ movie.release_year }} · {{ movie.genre_list.0 }}</p>
+            <h2><a href="{{ movie.get_absolute_url }}">{{ movie.title }}</a></h2>
+            <p class="muted">{{ movie.director }}</p>
+            <a class="button secondary"
+               href="{% url 'write_review' movie.pk %}">Review this film ↗</a>
+          </div>
+        </article>
+      {% empty %}
+        <p class="empty">No matching films. Try a different title.</p>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}

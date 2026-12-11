@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}
+  Browse films · Frame
+{% endblock %}
+{% block content %}
+  <div class="shell page">
+    <p class="eyebrow">YOUR NEXT GREAT WATCH</p>
+    <h1>The film collection<span class="gold">.</span></h1>
+    <p class="lede">Different worlds. Unforgettable stories. Find one that speaks to you.</p>
+    <form method="get" class="filter-form">
+      <label class="search-label">
+        Search films
+        <input type="search"
+               name="q"
+               value="{{ query }}"
+               placeholder="Title, director, or cast…">
+      </label>
+      <label>
+        Genre
+        <select name="genre">
+          <option value="">All genres</option>
+          {% for genre in genres %}
+            <option {% if selected_genre == genre %}selected{% endif %}>{{ genre }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button class="button">Find films ↗</button>
+      <a href="{% url 'browse' %}">Reset</a>
+    </form>
+    <div class="section-heading">
+      <p class="muted">{{ movies|length }} film{{ movies|length|pluralize }} found</p>
+      <label class="quick-filter">
+        Filter these results
+        <input type="search"
+               data-card-search
+               placeholder="Quick title filter"
+               aria-label="Filter loaded films by title">
+      </label>
+    </div>
+    <div class="movie-grid browse-grid">
+      {% for movie in movies %}
+        {% include "movies/_card.html" %}
+      {% empty %}
+        <p class="empty">No films match your search. Try another title or genre.</p>
+      {% endfor %}
+    </div>
+    <p data-no-results hidden>No titles match your quick filter.</p>
+  </div>
+{% endblock %}

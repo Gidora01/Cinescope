@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}
+  Sign in · Frame
+{% endblock %}
+{% block content %}
+  <div class="auth-wrap">
+    <div class="auth-card panel">
+      <p class="eyebrow">WELCOME BACK</p>
+      <h1>Back to the story<span class="gold">.</span></h1>
+      <p class="muted">Your watchlist and your next great film await.</p>
+      <form method="post" class="auth-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        {% if next %}
+          <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+        <button class="button">Sign in ↗</button>
+      </form>
+      <p class="auth-switch">New to Frame? <a href="{% url 'register' %}">Create an account</a></p>
+    </div>
+  </div>
+{% endblock %}

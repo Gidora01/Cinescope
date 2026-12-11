@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#121212">
+    <meta name="description"
+          content="Discover remarkable films, share your perspective, and curate your next movie night.">
+    <title>
+      {% block title %}
+        Frame · A life in film
+      {% endblock %}
+    </title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #121212;
+            --surface: #1e1e1e;
+            --text: #f5f5f5;
+            --muted: #a0a0a0;
+            --accent: #f5c518;
+            --line: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, system-ui, sans-serif;
+            line-height: 1.6;
+        }
+    </style>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/app.js' %}" defer></script>
+    <script src="{% static 'js/i18n.js' %}" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav shell" aria-label="Main navigation">
+        <a href="{% url 'home' %}"
+           class="logo"
+           aria-label="Frame home"><span class="logo-mark">F</span>FRAME<span class="logo-dot">.</span></a>
+        <button class="menu-toggle"
+                aria-expanded="false"
+                aria-controls="nav-links"
+                aria-label="Toggle navigation">☰</button>
+        <div id="nav-links" class="nav-links">
+          <a href="{% url 'home' %}"
+             {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Discover</a>
+          <a href="{% url 'browse' %}"
+             {% if request.resolver_match.url_name == 'browse' %}aria-current="page"{% endif %}>Browse films</a>
+          {% if navigation_movie %}
+            <a href="{{ navigation_movie.get_absolute_url }}"
+               {% if request.resolver_match.url_name == 'movie_detail' %}aria-current="page"{% endif %}>Film spotlight</a>
+          {% endif %}
+          <a href="{% url 'review_picker' %}"
+             {% if request.resolver_match.url_name == 'review_picker' or request.resolver_match.url_name == 'write_review' %}aria-current="page"{% endif %}>Write a review</a>
+          <a href="{% url 'profile' %}"
+             {% if request.resolver_match.url_name == 'profile' %}aria-current="page"{% endif %}>My watchlist</a>
+          <a href="{% url 'page_guide' %}"
+             {% if request.resolver_match.url_name == 'page_guide' %}aria-current="page"{% endif %}>Pages</a>
+          <button type="button"
+                  class="lang-toggle"
+                  data-lang-toggle
+                  data-no-translate
+                  aria-label="Change language">🌐 Монгол</button>
+          {% if user.is_authenticated %}
+            <form method="post" action="{% url 'logout' %}">
+              {% csrf_token %}
+              <button class="text-button">Sign out</button>
+            </form>
+          {% else %}
+            <a href="{% url 'login' %}">Sign in</a>
+            <a class="button small"
+                                                      href="{% url 'register' %}">Join Frame ↗</a>
+          {% endif %}
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      {% if messages %}
+        <div class="shell messages" aria-live="polite">
+          {% for message in messages %}
+            <p>{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="shell footer">
+      <a class="logo" href="{% url 'home' %}">FRAME.</a>
+      <p>For the love of the frame.</p>
+      <a href="{% url 'page_guide' %}">Explore all pages ↗</a>
+      <span>Discover. Watch. Share.</span>
+    </footer>
+  </body>
+</html>

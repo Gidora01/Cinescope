@@ -1,0 +1,8 @@
+Figma design file (CineScope)
+https://www.figma.com/design/FT4aMWFnRsAyiN4wMuvUwM/CineScope?node-id=35-9793
+
+Student: E. Khatanbold
+ID: B241960012
+Course: Веб ба хиймэл оюун ухаан
+
+Prototype URL (add if shared separately): https://www.figma.com/design/FT4aMWFnRsAyiN4wMuvUwM/CineScope?node-id=35-9793&t=cn6IG6A9PrCYPymL-1

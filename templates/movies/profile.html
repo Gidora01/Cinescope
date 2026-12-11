@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}
+  Your collection · Frame
+{% endblock %}
+{% block content %}
+  {% if user.is_authenticated %}
+    <div class="shell page">
+      <section class="profile-header">
+        <span class="avatar large">{{ user.username|first|upper }}</span>
+        <div>
+          <p class="eyebrow">YOUR LIFE IN FILM</p>
+          <h1>{{ user.username }}</h1>
+          <p class="muted">Member since {{ user.date_joined|date:'F Y' }} · {{ watchlist|length }} saved films · {{ reviews|length }} reviews</p>
+        </div>
+      </section>
+      <section>
+        <div class="section-heading">
+          <h2>Your watchlist</h2>
+          <a href="{% url 'browse' %}">Find more films ↗</a>
+        </div>
+        <div class="movie-grid">
+          {% for entry in watchlist %}
+            {% include "movies/_card.html" with movie=entry.movie %}
+          {% empty %}
+            <div class="empty">
+              Your next movie night starts here. Browse films and add a few to your watchlist.
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+      <section>
+        <div class="section-heading">
+          <h2>Your reviews</h2>
+        </div>
+        <div class="review-grid">
+          {% for review in reviews %}
+            <div>
+              {% include "movies/_review.html" with show_movie=True %}
+              <a class="edit-link"
+                 href="{% url 'write_review' review.movie_id %}">Edit your review ↗</a>
+            </div>
+          {% empty %}
+            <p class="empty">You haven’t reviewed a film yet. Your perspective belongs here.</p>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  {% else %}
+    <div class="shell page">
+      <section class="guest-profile">
+        <div>
+          <p class="eyebrow">YOUR LIFE IN FILM</p>
+          <h1>
+            A collection
+            <br>
+            that feels like you<span class="gold">.</span>
+          </h1>
+          <p class="lede">Keep your next great watch close. Your account brings saved films and everything you've reviewed together in one place.</p>
+          <div class="actions">
+            <a class="button" href="{% url 'login' %}?next={% url 'profile' %}">Sign in to your watchlist ↗</a>
+            <a class="button secondary" href="{% url 'register' %}">Create an account</a>
+          </div>
+        </div>
+        <div class="collection-preview">
+          <span class="eyebrow">YOUR PERSONAL COLLECTION</span>
+          <h2>
+            One place for
+            <br>
+            every great story.
+          </h2>
+          <ul>
+            <li><span>01</span> Save films you want to watch</li>
+            <li><span>02</span> Find your past reviews</li>
+            <li><span>03</span> Revisit and update your ratings</li>
+          </ul>
+          <p class="caption">Sign in to see your personal films and reviews.</p>
+        </div>
+      </section>
+    </div>
+  {% endif %}
+{% endblock %}

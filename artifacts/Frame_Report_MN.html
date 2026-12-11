@@ -1,0 +1,287 @@
+<!doctype html><html lang="mn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Frame бие даалтын тайлан</title><style>body{font:16px/1.8 Arial,sans-serif;background:#eee;color:#222;margin:0}main{max-width:960px;background:white;padding:56px;margin:auto}h1{font-size:34px;line-height:1.4}h2{font-size:24px;line-height:1.4;margin-top:50px}p{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:13px;margin:24px 0}td,th{padding:12px;border:1px solid #ccc;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#eee}pre{background:#f4f4f4;border:1px solid #ddd;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 Consolas,monospace}.file{font-size:12px;color:#555}a{color:#765800}button{padding:10px 18px;background:#222;color:white;border:0;cursor:pointer}@page{size:A4;margin:18mm}@media print{body{background:white;font-size:10.5pt}main{padding:0}button{display:none}h2{break-before:page}thead{display:table-header-group}tr{break-inside:avoid}pre{font-size:8pt}}</style><main><p>Веб ба хиймэл оюун ухаан</p><h1>Frame киноны үнэлгээний веб систем</h1><p>Бие даалтын тайлан</p><p>Гүйцэтгэсэн: E. Khatanbold<br>Оюутны код: B241960012<br>Бүлэг: ____________________<br>Шалгасан багш: ____________________<br>Огноо: 2026 оны 11 сарын 11</p><p>Figma файл: <a href="https://www.figma.com/design/FT4aMWFnRsAyiN4wMuvUwM/CineScope?node-id=35-9793">CineScope</a></p><button onclick="window.print()">Хэвлэх эсвэл PDF хадгалах</button><h2>Агуулга</h2><ol><li><a href="#s0">1 Сэдэв сонгосон үндэслэл ба зорилго</a></li><li><a href="#s1">2 IMDb болон TMDb сайтын судалгаа</a></li><li><a href="#s2">3 Авсан санаа ба өөрийн төсөлд хийсэн өөрчлөлт</a></li><li><a href="#s3">4 Хуудасны бүтэц ба дизайн</a></li><li><a href="#s4">5 Django MVT ба өгөгдлийн загвар</a></li><li><a href="#s5">6 HTML бүтэц ба template дахин ашиглах нь</a></li><li><a href="#s6">7 CSS variables Flexbox ба Grid</a></li><li><a href="#s7">8 Responsive зохиомж</a></li><li><a href="#s8">9 JavaScript ашигласан хэсгүүд</a></li><li><a href="#s9">10 Кино хайлт ба төрөл шүүх үйлдэл</a></li><li><a href="#s10">11 Review form ба оноо бодох нь</a></li><li><a href="#s11">12 Хэрэглэгчийн эрх ба watchlist</a></li><li><a href="#s12">13 Admin өгөгдлийн сан ба ажиллуулах заавар</a></li><li><a href="#s13">14 Шалгалт ба үр дүн</a></li><li><a href="#s14">15 Дүгнэлт ба сайжруулах боломж</a></li><li><a href="#s15">16 Ашигласан материал</a></li></ol><section id="s0"><h2>1 Сэдэв сонгосон үндэслэл ба зорилго</h2><p>Энэ бие даалтаар киноны мэдээлэл үзэх, үнэлгээ өгөх, сэтгэгдэл бичих боломжтой веб системийг сонголоо. Үзэх кино хайх үед зөвхөн нэр, зураг харахаас гадна агуулга, найруулагч, жүжигчид, бусдын сэтгэгдлийг нэг дор унших хэрэгцээ байдаг. Мөн сонирхсон киногоо дараа үзэхээр хадгалж болох нь энэ төрлийн сайтын хэрэгтэй боломж гэж үзсэн.</p><p>Төслийн веб дээрх нэр нь Frame. Figma дахь дизайны файлыг CineScope нэрээр хадгалсан. Хоёр нэр нь энэ тайланд тайлбарлаж буй нэг төслийн код болон дизайны материалыг заана.</p><p>Ажлын зорилго нь HTML, CSS, JavaScript-ээр хийсэн загварыг Django төсөлд нэгтгэж, кино хайх, мэдээлэл унших, хэрэглэгч бүртгэх, сэтгэгдэл хадгалах, хувийн жагсаалт үүсгэх үйлдлүүдтэй болгох юм. Үүний зэрэгцээ flexbox, grid, responsive зохиомж болон Django-ийн MVT бүтцийг бодит хуудсууд дээр ашигласан.</p><p>Тайланд эхлээд IMDb болон TMDb-ийн ямар боломжийг судалж, юуг өөрийн төсөлд сонгосноо тайлбарлав. Дараагийн хэсгүүдэд хуудасны бүтэц, өгөгдлийн загвар, frontend болон backend кодын гол шийдлүүдийг жишээгээр үзүүлсэн.</p></section><section id="s1"><h2>2 IMDb болон TMDb сайтын судалгаа</h2><p>IMDb нь киноны мэдээлэл, хэрэглэгчийн үнэлгээ болон хувийн үзэх жагсаалттай холбоотой боломжуудаараа энэ сэдэвт тохирсон жишээ юм. Судалгаанд Watchlist FAQ, үнэлгээ өгөх заавар, Profile-ийн тайлбарыг ашиглав. Албан ёсны зааварт киноны дэлгэрэнгүй хуудаснаас үзэх жагсаалтдаа нэмэх, 1–10 оноогоор үнэлэх үйлдлийг тайлбарласан байна. [1–3]</p><p>TMDb буюу The Movie Database-ийг кино олох арга талаас нь харьцууллаа. Finding Data баримт бичигт текст бичиж хайх search, тодорхой нөхцөлөөр кино олох discover хоёрыг ялгасан байдаг. Discover Movie нь олон төрлийн шүүлтүүртэй. Миний төслийн хэмжээ жижиг учраас үүнээс текстэн хайлт болон киноны төрөл сонгох хэсгийг хэрэгжүүлэхээр сонгосон. [4–5]</p><p>Хоёр сайтыг судлахдаа бүх боломжийг нь хуулж оруулахыг зорьсонгүй. IMDb-ээс хэрэглэгчийн өөрийн жагсаалт, үнэлгээ гэсэн санаа; TMDb-ээс кино хайх болон нөхцөлөөр шүүх гэсэн санаа илүү хэрэгтэй байв. Дараах хүснэгтэд эдгээрийг төслийн зорилготой холбон харьцууллаа.</p><p>Энэ харьцуулалт нь албан ёсны тусламж, боломжийн тайлбарт тулгуурласан. Хэрэглэгчийн ярилцлага, ачааллын хэмжилт, хоёр сайтын бүх дэлгэцийн тусгай туршилт хийгээгүй.</p><table><tr><th>Харьцуулах зүйл</th><th>IMDb</th><th>TMDb</th><th>Frame-д сонгосон шийдэл</th></tr><tr><td>Гол анхаарах боломж</td><td>Үнэлгээ, үзэх жагсаалт, хэрэглэгчийн үйлдэл [1–3]</td><td>Кино хайх, нөхцөлөөр олох [4–5]</td><td>Мэдээлэл уншаад хадгалах эсвэл review бичих богино урсгал</td></tr><tr><td>Хувийн жагсаалт</td><td>Үзэхийг хүссэн бүтээлээ Watchlist-д хадгална [1]</td><td>Энэ судалгаанд account жагсаалтыг харьцуулаагүй</td><td>Movie detail дээр нэмэх/хасах, Profile дээр харах</td></tr><tr><td>Үнэлгээ</td><td>Бүртгэлтэй хэрэглэгч 1–10 оноо өгнө [2]</td><td>Энэ судалгаанд үнэлгээний алгоритмыг харьцуулаагүй</td><td>1–10 radio rating ба өөрийн review-г засах</td></tr><tr><td>Кино олох</td><td>Кино олох, жагсаалтдаа нэмэх үйлдэл [1]</td><td>Search ба discover ялгаатай [4]</td><td>q хайлт, genre шүүлтүүр</td></tr><tr><td>Төслийн цар хүрээ</td><td>Эх сурвалжийн бүх боломжийг хэрэгжүүлээгүй</td><td>Олон шүүлтүүрээс цөөн сонголт авсан [5]</td><td>9 demo кинотой, ойлгомжтой жижиг систем</td></tr></table></section><section id="s2"><h2>3 Авсан санаа ба өөрийн төсөлд хийсэн өөрчлөлт</h2><p>Судалгааны санаа төсөлд яг хаана орсныг дараах хүснэгтэд нэгтгэв. Энд эх сайтаас авсан боломжийг өөрийн нэмсэн интерфейсийн шийдвэртэй ялгаж бичсэн. Жишээлбэл, Watchlist гэсэн ойлголт нь IMDb-ийн жишээтэй холбоотой бол зочинд тусгай тайлбартай хуудас үзүүлэх нь Frame-ийн navigation-ийг ойлгомжтой болгох нэмэлт шийдвэр юм.</p><p>IMDb-ийн 1–10 үнэлгээний хэмжүүрийг ашигласан ч дундаж оноо бодох алгоритмыг нь хуулбарлаагүй. Frame-ийн community score нь тухайн киноны Review.rating утгуудын энгийн арифметик дундаж юм. Карт дээрх editorial score нь тусдаа жишээ өгөгдөл тул хоёр оноог дэлгэц дээр нэрээр нь ялгасан.</p><p>Бараан өнгө, алтан accent, hero хэсэг, poster grid зэргийг Frame-ийн нийтлэг загвар болгон сонгосон. Эдгээрийг судалсан хоёр сайтын тодорхой дэлгэцээс яг хуулбарласан гэж үзээгүй. Харин киноны зураг, нэр, он, үнэлгээг хурдан уншихад тохирсон байрлалыг баримталсан.</p><table><tr><th>Санааны эх</th><th>Авсан эсвэл нэмсэн санаа</th><th>Frame дээрх хэрэгжүүлэлт</th><th>Холбогдох файл</th></tr><tr><td>IMDb [1]</td><td>Дараа үзэх кино хадгалах</td><td>Add to watchlist; Profile-ийн хувийн жагсаалт</td><td>movies/models.py; movies/views.py; templates/movies/detail.html; profile.html</td></tr><tr><td>IMDb [2]</td><td>1–10 оноогоор үнэлэх</td><td>Radio rating; server validation; review-тэй хамт хадгална</td><td>movies/forms.py; models.py; templates/movies/review_form.html</td></tr><tr><td>IMDb [3]</td><td>Хувийн үйлдлийн түүхийг нэг дор харах</td><td>Profile дээр review history ба засах холбоос</td><td>movies/views.py; templates/movies/profile.html</td></tr><tr><td>TMDb [4]</td><td>Текстээр кино хайх</td><td>Нэр, найруулагч, жүжигчдээр хайдаг q input</td><td>movies/views.py — browse; templates/movies/browse.html</td></tr><tr><td>TMDb [4–5]</td><td>Нөхцөлөөр кино олох</td><td>Төрөл сонгох genre select; exact genre шалгалт</td><td>movies/views.py — browse; models.py — genre_list</td></tr><tr><td>Өөрийн нэмэлт</td><td>Бүх дэлгэцэд хүрэх замыг тодорхой болгох</td><td>Pages guide, Film spotlight, Review picker</td><td>templates/base.html; movies/urls.py; pages.html; review_picker.html</td></tr><tr><td>Өөрийн нэмэлт</td><td>Оноог андуурахгүй харуулах</td><td>Editorial/community гэсэн тусдаа label; rating breakdown</td><td>templates/movies/detail.html; movies/views.py</td></tr><tr><td>Өөрийн нэмэлт</td><td>Нэг review-г дараа нь шинэчлэх</td><td>Ижил user/movie review-г instance-аар засварлана</td><td>movies/views.py — write_review; movies/models.py</td></tr></table></section><section id="s3"><h2>4 Хуудасны бүтэц ба дизайн</h2><p>Веб нь есөн үндсэн дэлгэцтэй. Нүүр, киноны жагсаалт, киноны дэлгэрэнгүй, review form, хувийн хуудас, нэвтрэх, бүртгүүлэх нь эхний долоон дэлгэц юм. Нэмэлтээр review бичих киногоо сонгох Review picker, бүх хуудсын холбоосыг харуулах Pages guide бий. Нэг ижил detail template-ийг өөр киноны ID-аар нээснийг олон өөр дизайн гэж тоолоогүй.</p><p>Хэрэглэгч нүүрээс кино сонгоод дэлгэрэнгүй мэдээлэл рүү орно. Тэндээс review бичихэд нэвтрэх шаардлагатай. Нэвтэрсний дараа сонгосон киноны form руу буцаж ордог. Watchlist холбоос нь зочинд ч харагдах бөгөөд хувийн өгөгдлийн оронд нэвтрэх тайлбар үзүүлнэ.</p><p>Өнгөний системд #121212 фон, #1e1e1e гадаргуу, #f5f5f5 үндсэн текст, #a0a0a0 туслах текст, #f5c518 алтан өнгө ашигласан. Алтан өнгийг гол товч, үнэлгээ болон жижиг гарчигт хэрэглэж, бүх агуулгыг ижил хүчтэй тодруулахгүй байхаар шийдсэн.</p><p>Figma холбоос: https://www.figma.com/design/FT4aMWFnRsAyiN4wMuvUwM/CineScope?node-id=35-9793</p><p>Импортлох дизайны багц нь desktop 1440px өргөнтэй 10 frame агуулна. Үүнд есөн дэлгэцээс гадна нэвтэрсэн хэрэглэгчийн watchlist-ийн жишээ төлөв орсон. Жишээ account нь зөвхөн дизайны төлөв; database-д шинээр үүсгэсэн хэрэглэгч биш. Mobile SVG-үүдийг багцаас хассан боловч вебийн responsive CSS хэвээр ажиллана.</p><p>Figma болон кодын загварыг шалгахдаа өнгө, card, navbar, товч, form-ын ижил байдлыг тулгах шаардлагатай. Импортын багцын байрлал нь template-д тулгуурлан бэлтгэсэн reference бөгөөд browser-ийн pixel бүрийн яг хуулбар биш. Components, Auto layout болон prototype-ийн эцсийн тохиргоог Figma файл дээр шалгана.</p><table><tr><th>Хуудас</th><th>URL</th><th>Зориулалт</th></tr><tr><td>Home</td><td>/</td><td>Hero, trending, top rated, recent reviews</td></tr><tr><td>Browse</td><td>/movies/</td><td>Кино хайх, төрөл сонгох</td></tr><tr><td>Movie detail</td><td>/movie/&lt;pk&gt;/</td><td>Киноны мэдээлэл, үнэлгээ, review</td></tr><tr><td>Review form</td><td>/movie/&lt;pk&gt;/review/</td><td>Оноо өгөх, сэтгэгдэл бичих/засах</td></tr><tr><td>Profile</td><td>/profile/</td><td>Watchlist ба review history</td></tr><tr><td>Login</td><td>/accounts/login/</td><td>Нэвтрэх</td></tr><tr><td>Register</td><td>/accounts/register/</td><td>Шинэ хэрэглэгч бүртгэх</td></tr><tr><td>Review picker</td><td>/reviews/write/</td><td>Review бичих кино сонгох</td></tr><tr><td>Pages guide</td><td>/pages/</td><td>Бүх хуудсын холбоос</td></tr></table></section><section id="s4"><h2>5 Django MVT ба өгөгдлийн загвар</h2><p>Backend-ийг Django-ийн MVT бүтцээр хийсэн. Model нь өгөгдлийн талбар, холбоог тодорхойлно. View нь хүсэлтийг авч шаардлагатай өгөгдлөө бэлтгэнэ. Template нь view-ээс ирсэн context-ийг HTML болгон харуулна. Жишээлбэл /movies/ хүсэлт movies/urls.py дахь browse view рүү очиж, гарсан киноны жагсаалтыг browse.html-д өгдөг.</p><p>Movie model-д нэр, он, агуулга, үргэлжлэх хугацаа, төрөл, найруулагч, жүжигчид, poster/backdrop URL болон жишээ editorial score хадгалсан. genres ба cast-ийг энэ жижиг төсөлд таслалаар тусгаарласан текстээр хадгалдаг. genre_list, cast_list property нь тэдгээрийг template-д ашиглах жагсаалт болгоно.</p><p>Review нь movie болон user руу ForeignKey холбоотой. Нэг кино олон review-тэй, нэг хэрэглэгч олон кинонд review бичиж болно. Харин нэг хэрэглэгч нэг кинонд хоёр давхар review үүсгэхгүй байхаар unique constraint тавьсан. Rating-д 1–10 validator болон database check constraint хоёул ашигласан.</p><p>Watchlist нь user ба movie-ийг холбож, нэмсэн огноог хадгална. Энэ холбоонд мөн unique constraint бий. Эзэмшигч user нь бүртгэлд хадгалагддаг учраас Profile дээр зөвхөн request.user-ийн мэдээллийг шүүж харуулах боломжтой.</p><p class="file">Кодын эх: movies/models.py — Review ба Watchlist-ийн холбоо болон constraint хэсэг</p><pre>class Review(models.Model):
+    movie = models.ForeignKey(Movie, on_delete=models.CASCADE, related_name=&quot;reviews&quot;)
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name=&quot;reviews&quot;
+    )
+    rating = models.PositiveSmallIntegerField(
+        validators=[MinValueValidator(1), MaxValueValidator(10)]
+    )
+    text = models.TextField(max_length=5000)
+    MOOD_CHOICES = [
+        (&quot;positive&quot;, &quot;Positive&quot;),
+        (&quot;neutral&quot;, &quot;Neutral&quot;),
+        (&quot;negative&quot;, &quot;Negative&quot;),
+    ]
+    mood = models.CharField(
+        max_length=10,
+        choices=MOOD_CHOICES,
+        default=&quot;neutral&quot;,
+        help_text=&quot;Filled automatically by the AI sentiment analysis&quot;,
+    )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=[&quot;movie&quot;, &quot;user&quot;], name=&quot;one_review_per_movie_user&quot;
+            ),
+            models.CheckConstraint(
+                condition=models.Q(rating__gte=1, rating__lte=10),
+                name=&quot;review_rating_1_to_10&quot;,
+            ),
+        ]
+
+    def save(self, *args, **kwargs):
+        # AI module: detect the review&#x27;s mood every time it is saved.
+        from .ai import sentiment
+
+        try:
+            self.mood = sentiment(self.text)
+        except Exception:
+            self.mood = &quot;neutral&quot;
+        super().save(*args, **kwargs)
+
+class Watchlist(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name=&quot;watchlist&quot;
+    )
+    movie = models.ForeignKey(
+        Movie, on_delete=models.CASCADE, related_name=&quot;watchlisted_by&quot;
+    )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=[&quot;user&quot;, &quot;movie&quot;], name=&quot;unique_watchlist_movie&quot;
+            )
+        ]</pre></section><section id="s5"><h2>6 HTML бүтэц ба template дахин ашиглах нь</h2><p>base.html-д HTML5 document, UTF-8, viewport, header, nav, main, footer гэсэн ерөнхий бүтэц байрладаг. Бусад хуудас extends ашиглан энэ бүтцийг өвлөж, title болон content block-д өөрийн агуулгаа оруулна. Ингэснээр navbar эсвэл footer өөрчлөхөд хуудас бүрийн кодыг тусад нь засахгүй.</p><p>Киноны картыг _card.html, review картыг _review.html гэсэн хэсгүүдэд салгасан. Home, Browse, Profile нь movie card-аа include-аар дахин ашигладаг. Жишээлбэл poster-ийн badge эсвэл гарчгийн хэв маягийг нэг удаа өөрчлөхөд ашигласан бүх хуудсанд ижил харагдана.</p><p>url tag нь route-ийн нэрээр холбоос үүсгэдэг. static tag нь CSS, JavaScript файлын замыг гаргана. Зураг alt тайлбартай, form нь label-тай. Skip to content холбоос болон focus-visible style нь keyboard ашиглан үндсэн агуулгад хүрэхэд тусална.</p><p class="file">Кодын эх: templates/movies/browse.html — гол бүтцийг хураангуйлсан жишээ</p><pre>{% extends &#x27;base.html&#x27; %}
+{% block title %}Browse films · Frame{% endblock %}
+{% block content %}
+  &lt;div class=&quot;movie-grid&quot;&gt;
+    {% for movie in movies %}
+      {% include &#x27;movies/_card.html&#x27; %}
+    {% empty %}
+      &lt;p&gt;No films match your search.&lt;/p&gt;
+    {% endfor %}
+  &lt;/div&gt;
+{% endblock %}</pre></section><section id="s6"><h2>7 CSS variables Flexbox ба Grid</h2><p>Өнгөнүүдийг :root дотор CSS custom property болгон зарласан. Тухайлбал --accent-ийг button, rating болон eyebrow текстэд хэрэглэнэ. Өнгөний нэг утгыг өөрчлөхөд тухайн өнгө ашигласан элементүүд хамт шинэчлэгдэнэ. box-sizing:border-box нь padding, border-ийг элементийн нийт өргөнд багтаадаг.</p><p>Flexbox-ийг нэг мөрийн байрлалд ашигласан. Navbar нь logo болон links гэсэн хоёр хэсгийг justify-content:space-between-ээр зайтай байрлуулна. .actions нь товчлууруудыг зэрэгцүүлэх бөгөөд flex-wrap:wrap тул багтахгүй бол дараагийн мөрт орно. Metadata болон footer-т мөн энэ зарчмыг хэрэглэсэн.</p><p>Grid-ийг олон мөр, баганатай хэсэгт ашигласан. .movie-grid нь desktop дээр зургаан баганатай. minmax(0,1fr) нь баганын өргөнийг жигд хуваарилж, урт гарчиг card-ийг хэт сунгахаас сэргийлнэ. Detail-ийн poster ба тайлбар, review жагсаалт, page guide-ийн tiles мөн grid бүтэцтэй.</p><p>Hero-ийн backdrop, shade нь давхарласан байрлалтай. Navbar-д position:sticky, top:0, z-index ашигласнаар scroll хийхэд дээр үлдэнэ. Hover/focus төлөвөөр холбоос, товчийг ялгаж өгсөн. Motion багасгах тохиргоотой хэрэглэгчид transition-ийг унтраах media query бий.</p><p class="file">Кодын эх: templates/base.html; static/css/style.css</p><pre>:root {
+            color-scheme: dark;
+            --bg: #121212;
+            --surface: #1e1e1e;
+            --text: #f5f5f5;
+            --muted: #a0a0a0;
+            --accent: #f5c518;
+            --line: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, system-ui, sans-serif;
+            line-height: 1.6;
+        }
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 84px;
+  gap: 24px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 22px;
+}</pre></section><section id="s7"><h2>8 Responsive зохиомж</h2><p>Responsive хэсгийг зөвхөн бүх зүйлийг жижигрүүлэх байдлаар хийгээгүй. Дэлгэц нарийсахад баганын тоо, агуулгын байрлал, navbar-ийн хэлбэр өөрчлөгдөнө. Өргөн нь 1100px-аас бага үед movie grid гурван багана, 700px-аас бага үед хоёр багана болно.</p><p>Mobile дээр detail-ийн poster ба тайлбар нэг баганад орно. Review grid, Review picker, Pages guide мөн нэг баганатай болно. Navbar-ийн холбоосууд hamburger menu дотор байрлана. Review form-ын арван rating сонголт таван баганатай хоёр мөр болдог.</p><p>shell нь width:min(1280px,90%) тул том дэлгэц дээр агуулга хэт сунахгүй, жижиг дэлгэц дээр хоёр талдаа зайтай үлдэнэ. Poster-д aspect-ratio:2/3 ба object-fit:cover хэрэглэсэн. Гарчгийн font-size-д clamp ашигласнаар өргөнтэй уялдуулан хэмжээ нь өөрчлөгдөнө.</p><p>Кодод responsive дүрмүүд байгаа ч submit хийхийн өмнө өөрийн browser дээр 1440, 1024, 768, 390, 320px өргөнд харагдах байдлыг шалгах хэрэгтэй. Шалгах зүйл нь хэвтээ scrollbar, давхцсан текст, card-ийн өндөр, menu нээгдэх эсэх болон form-ын товч дарахад хүрэлцэх зай юм.</p><p class="file">Кодын эх: static/css/style.css — responsive дүрмийн хураангуй</p><pre>/* Доорх нь style.css-ийн responsive дүрмүүдийн гол хэсэг. */
+@media (max-width:1100px) {
+  .movie-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:700px) {
+  .movie-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .detail-layout { grid-template-columns:1fr; }
+  .review-grid { grid-template-columns:1fr; }
+  .rating-picker { grid-template-columns:repeat(5,1fr); }
+}
+</pre></section><section id="s8"><h2>9 JavaScript ашигласан хэсгүүд</h2><p>JavaScript-ийг mobile menu, ачаалсан картуудын quick filter, rating сонголтын өнгө болон зураг ачаалах алдааны fallback-д ашигласан. Гаднын frontend framework оруулаагүй. querySelector нь хэрэгтэй элементийг олж, addEventListener нь хэрэглэгчийн үйлдлийг сонсдог.</p><p>Menu товч дарахад aria-expanded утга болон is-open class зэрэг өөрчлөгдөнө. CSS нь энэ class-аар холбоосуудыг харуулдаг. aria-expanded нь menu нээлттэй эсэхийг туслах технологид мэдэгдэх үүрэгтэй.</p><p>Quick filter нь серверээс ирсэн картын data-title утгад тулгуурладаг. Иймээс энэ input нь database дахь бүх кинонд шинэ хайлт хийхгүй, дэлгэц дээр байгаа үр дүнг л шүүнэ. Үндсэн Search films form нь харин GET хүсэлтээр серверт хайлт хийдэг.</p><p>Rating control нь radio input хэвээр тул form-д бодит утга илгээнэ. JavaScript нь сонгосон оноо хүртэл filled class өгч, онооны текстийг шинэчилдэг. Тухайн control байхгүй хуудсанд алдаа гарахгүй байхаар optional chaining ашигласан. Poster татагдахгүй бол error event-ийн үед title-тай fallback элементээр солино.</p><p class="file">Кодын эх: static/js/app.js</p><pre>const menuButton = document.querySelector(&#x27;.menu-toggle&#x27;);
+menuButton?.addEventListener(&#x27;click&#x27;, () =&gt; {
+  const expanded = menuButton.getAttribute(&#x27;aria-expanded&#x27;) === &#x27;true&#x27;;
+  menuButton.setAttribute(&#x27;aria-expanded&#x27;, String(!expanded));
+  document.querySelector(&#x27;#nav-links&#x27;).classList.toggle(&#x27;is-open&#x27;, !expanded);
+});
+document.querySelector(&#x27;[data-card-search]&#x27;)?.addEventListener(&#x27;input&#x27;, (event) =&gt; {
+  const query = event.target.value.trim().toLocaleLowerCase();
+  const cards = [...document.querySelectorAll(&#x27;[data-title]&#x27;)];
+  cards.forEach(card =&gt; {
+    card.hidden = !card.dataset.title.includes(query);
+  });
+  document.querySelector(&#x27;[data-no-results]&#x27;).hidden =
+    cards.some(card =&gt; !card.hidden) || !cards.length;
+});
+document.querySelectorAll(&#x27;.rating-picker input&#x27;).forEach(input =&gt; {
+  const update = () =&gt; {
+    const selected = document.querySelector(&#x27;.rating-picker input:checked&#x27;);
+    document.querySelectorAll(&#x27;.rating-choice&#x27;).forEach(label =&gt; {
+      label.classList.toggle(
+        &#x27;filled&#x27;,
+        selected &amp;&amp; Number(label.querySelector(&#x27;input&#x27;).value) &lt;= Number(selected.value)
+      );
+    });
+
+    if (selected) {
+      document.querySelector(&#x27;[data-rating-output]&#x27;).textContent =
+        `Your rating: ${selected.value} / 10`;
+    }
+  };
+  input.addEventListener(&#x27;change&#x27;, update);
+  update();
+});
+document.querySelectorAll(&#x27;img&#x27;).forEach(img =&gt; {
+  img.addEventListener(&#x27;error&#x27;, () =&gt; {
+    const placeholder = document.createElement(&#x27;div&#x27;);
+    placeholder.className = &#x27;poster-placeholder&#x27;;
+    placeholder.textContent = img.alt.replace(/ poster$/, &#x27;&#x27;);
+    img.replaceWith(placeholder);
+  });
+});
+</pre></section><section id="s9"><h2>10 Кино хайлт ба төрөл шүүх үйлдэл</h2><p>Browse view нь q болон genre утгыг request.GET-ээс авдаг. q байвал title, director, cast талбарт icontains хайлт хийнэ. Q объектуудыг OR нөхцөлөөр нэгтгэсэн тул гурван талбарын аль нэг нь таарвал кино үр дүнд орно.</p><p>Жишээлбэл q=Nolan гэж хайвал нэрэндээ Nolan агуулаагүй ч найруулагчийн талбарт нь таарсан кино гарч болно. Genre сонгосон бол genre_list дотор яг тухайн төрөл байгаа эсэхээр шүүнэ. Текст ба genre хоёул байвал хоёр нөхцөлийг хамтад нь хэрэглэнэ.</p><p>Form GET method-той учраас хайлтын утга URL-д харагдана. Тэр URL-ийг дахин нээхэд ижил нөхцөлөөр хайлт хийнэ. query, selected_genre-г context-д буцааж өгснөөр input/select өмнөх утгаа хадгална. Үр дүнгүй үед тайлбартай empty state үзүүлдэг.</p><p>genres-ийг одоогоор таслалаар тусгаарласан текстээр хадгалж байгаа тул төрөл шүүх хэсэг жижиг өгөгдөлд тохирсон. Киноны тоо ихэсвэл Genre гэсэн тусдаа model ба ManyToMany холбоо болгож өөрчлөх нь илүү зөв шийдэл болно.</p><p class="file">Кодын эх: movies/views.py — browse</p><pre>def browse(request):
+    movies = rated_movies()
+    query = request.GET.get(&quot;q&quot;, &quot;&quot;).strip()
+    genre = request.GET.get(&quot;genre&quot;, &quot;&quot;).strip()
+    genres = sorted({g for movie in Movie.objects.all() for g in movie.genre_list})
+    if query:
+        movies = movies.filter(
+            Q(title__icontains=query)
+            | Q(director__icontains=query)
+            | Q(cast__icontains=query)
+        )
+    if genre:
+        ids = [movie.pk for movie in Movie.objects.all() if genre in movie.genre_list]
+        movies = movies.filter(pk__in=ids)
+    return render(
+        request,
+        &quot;movies/browse.html&quot;,
+        {&quot;movies&quot;: movies, &quot;genres&quot;: genres, &quot;query&quot;: query, &quot;selected_genre&quot;: genre},
+    )</pre></section><section id="s10"><h2>11 Review form ба оноо бодох нь</h2><p>ReviewForm нь ModelForm тул model-ийн validation-тай холбогдоно. Rating нь 1–10 сонголттой TypedChoiceField. coerce=int нь form-оос ирсэн string утгыг integer болгодог. Text талбар 5000 тэмдэгт хүртэл урттай; хязгаарлалтыг зөвхөн browser-т найдаагүй.</p><p>write_review view нь тухайн user/movie review байгаа эсэхийг эхлээд хайдаг. Байвал instance болгон form-д өгөх тул хэрэглэгч өөрийн өмнөх сэтгэгдлээ засаж чадна. POST үед is_valid() амжилттай бол commit=False-ээр object авч, user болон movie-г серверийн талаас оноогоод хадгална.</p><p>Хадгалсны дараа detail руу redirect хийдэг. Ингэснээр refresh хийхэд form-ын POST-ыг дахин илгээх эрсдэлийг бууруулна. Алдаатай form нь оруулсан утга, error message-тэйгээ буцаж харагдана.</p><p>Community score нь Avg(reviews__rating), review count нь Count(reviews) annotation-аар гарна. Breakdown-ийн хувь нь тухайн онооны review count-ийг нийт review count-д хувааж 100-аар үржүүлсэн утга юм. Review байхгүй үед 0-д хуваахгүй, score-ийн оронд зураас үзүүлнэ. Editorial score нь энэ тооцоонд ордоггүй.</p><p class="file">Кодын эх: movies/forms.py; movies/views.py</p><pre>from django import forms
+from .models import Review
+
+
+class ReviewForm(forms.ModelForm):
+    rating = forms.TypedChoiceField(
+        coerce=int,
+        choices=[(i, str(i)) for i in range(1, 11)],
+        widget=forms.RadioSelect,
+    )
+
+    class Meta:
+        model = Review
+        fields = [&quot;rating&quot;, &quot;text&quot;]
+        widgets = {
+            &quot;text&quot;: forms.Textarea(
+                attrs={
+                    &quot;rows&quot;: 7,
+                    &quot;placeholder&quot;: &quot;What stayed with you after the credits rolled?&quot;,
+                    &quot;maxlength&quot;: 5000,
+                }
+            )
+        }
+        labels = {&quot;text&quot;: &quot;Your review&quot;}
+
+
+@login_required
+def write_review(request, pk):
+    movie = get_object_or_404(Movie, pk=pk)
+    review = Review.objects.filter(user=request.user, movie=movie).first()
+    form = ReviewForm(
+        request.POST if request.method == &quot;POST&quot; else None, instance=review
+    )
+    if request.method == &quot;POST&quot; and form.is_valid():
+        review = form.save(commit=False)
+        review.movie, review.user = movie, request.user
+        review.save()
+        messages.success(request, &quot;Your review has been saved.&quot;)
+        return redirect(movie)
+    return render(
+        request,
+        &quot;movies/review_form.html&quot;,
+        {
+            &quot;movie&quot;: movie,
+            &quot;form&quot;: form,
+            &quot;editing&quot;: review is not None,
+            &quot;review&quot;: review,
+        },
+    )
+
+def rated_movies():
+    return Movie.objects.annotate(
+        user_rating=Avg(&quot;reviews__rating&quot;), review_count=Count(&quot;reviews&quot;)
+    )</pre></section><section id="s11"><h2>12 Хэрэглэгчийн эрх ба watchlist</h2><p>Бүртгэлд Django UserCreationForm, нэвтрэхэд LoginView ашигласан. UserCreationForm нь password confirmation болон тохируулсан password validator-уудыг ажиллуулна. Review бичих, watchlist өөрчлөх үйлдлүүд login_required хамгаалалттай.</p><p>Watchlist товч POST хүсэлт илгээнэ. get_or_create нь тухайн user/movie entry байгааг шалгаж, шинээр үүсгэсэн бол хадгална. Өмнө нь байсан бол устгана. Profile нь request.user.watchlist, request.user.reviews гэсэн query ашигладаг тул бусдын хувийн жагсаалтыг дуудахгүй.</p><p>State өөрчилдөг form-уудад csrf_token тавьсан. CSRF нь хэрэглэгчийн session ашиглан гаднын хуудаснаас хүсээгүй POST хийхээс хамгаалахад хэрэглэгдэнэ. Template-ийн autoescape нь review дотор HTML оруулсан ч шууд ажиллуулахгүй текстээр харуулдаг. Нэвтрэх эрх шалгах, CSRF, HTML escaping нь тус тусдаа зорилготой хамгаалалтууд юм.</p><p>Өгөгдлийг request.POST-оос ирсэн user ID-аар эзэмшүүлэхгүй, request.user-оос оноодог. Database unique constraint нь нэг киног давхар watchlist-д нэмэхгүй. Logout болон watchlist toggle-ийг GET-ээр ажиллуулахгүй болгосон.</p><p class="file">Кодын эх: movies/views.py</p><pre>@login_required
+@require_POST
+def toggle_watchlist(request, pk):
+    movie = get_object_or_404(Movie, pk=pk)
+    entry, created = Watchlist.objects.get_or_create(user=request.user, movie=movie)
+    if not created:
+        entry.delete()
+    messages.success(
+        request,
+        &quot;Added to your watchlist.&quot; if created else &quot;Removed from your watchlist.&quot;,
+    )
+    return redirect(movie)
+
+def profile(request):
+    if not request.user.is_authenticated:
+        return render(request, &quot;movies/profile.html&quot;)
+    return render(
+        request,
+        &quot;movies/profile.html&quot;,
+        {
+            &quot;watchlist&quot;: request.user.watchlist.select_related(&quot;movie&quot;),
+            &quot;reviews&quot;: request.user.reviews.select_related(&quot;movie&quot;),
+        },
+    )</pre></section><section id="s12"><h2>13 Admin өгөгдлийн сан ба ажиллуулах заавар</h2><p>Өгөгдлийн сангаар SQLite ашигласан. Django migration нь model-ийн бүтцийг database table болгон үүсгэнэ. migrations/0001_initial.py эх кодтой хамт байгаа учраас багш ZIP-ийг шинээр задлаад migrate ажиллуулахад table-ууд үүсэх боломжтой.</p><p>Movie, Review, Watchlist model-уудыг admin.py-д бүртгэсэн. list_display нь жагсаалт дээр харагдах багана, search_fields нь хайх талбар, list_filter нь шүүх сонголтыг тодорхойлно. Admin хэрэгтэй бол createsuperuser командаар өөрийн account үүсгэнэ.</p><p>seed_movies command нь есөн киноны жишээ өгөгдөл оруулдаг. update_or_create ашигладаг учраас дахин ажиллуулахад ижил нэр, онтой кино давхардахгүй. Хэрэглэгчийн review болон watchlist-ийг seed command устгахгүй. Киноны poster/backdrop нь гадаад URL тул веб дээр харуулахад интернет шаардлагатай.</p><p>Доорх дарааллаар төслийг ажиллуулна. ZIP-д хувийн account агуулж болох db.sqlite3 болон .venv оруулаагүй. Database-ийг migrate, seed_movies командаар шинээр бүрдүүлнэ.</p><p class="file">Кодын эх: PowerShell; admin тохиргоо нь movies/admin.py-д бий</p><pre>python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_movies
+python manage.py createsuperuser
+python manage.py runserver
+</pre></section><section id="s13"><h2>14 Шалгалт ба үр дүн</h2><p>Төсөл дээр python manage.py check, python manage.py test, python manage.py makemigrations --check --dry-run командууд амжилттай болсон. Зургаан автомат тест нь public хуудас, хайлт, registration, review create/update, буруу rating, watchlist тусгаарлалт, POST-only үйлдэл болон CSRF/escaping-ийг шалгадаг.</p><p>Жишээлбэл 11 оноотой review илгээхэд хадгалахгүй, нэг кинонд review-ээ дахин илгээхэд шинэ мөр үүсгэхгүй засдаг эсэхийг тестээр шалгасан. Мөн өөр хэрэглэгчийн Profile дээр эхний хэрэглэгчийн watchlist харагдахгүй эсэхийг шалгасан.</p><p>Архивыг тусдаа хавтаст задлаад migrate, seed_movies ажиллуулах шалгалт бий. Энэ нь зөвхөн хөгжүүлж байсан database-д найдаагүйг шалгахад хэрэгтэй. Гэхдээ автомат тест амжилттай болсон нь бүх browser, mobile хэмжээний харагдах байдлыг баталсан гэсэн үг биш.</p><p>Илгээхийн өмнө өөрийн browser дээр desktop/mobile хэмжээгээр шалгаж screenshot-оо нэмж болно. Figma файлын prototype холбоос, text layer засварлах боломж болон товчны холбоосыг мөн Figma дотор туршиж баталгаажуулна. Figma export багцын mock тест нь бодит Figma дээрх гүйцэтгэлийг орлохгүй.</p><p class="file">Кодын эх: movies/tests.py</p><pre>    def test_authenticated_review_create_update_and_validation(self):
+        url = reverse(&quot;write_review&quot;, args=[self.movie.pk])
+        self.assertEqual(self.client.get(url).status_code, 302)
+        self.client.force_login(self.user)
+        self.assertEqual(self.client.get(url).status_code, 200)
+        self.client.post(url, {&quot;rating&quot;: 11, &quot;text&quot;: &quot;Invalid&quot;})
+        self.assertFalse(Review.objects.exists())
+        self.client.post(url, {&quot;rating&quot;: 9, &quot;text&quot;: &quot;A beautiful film.&quot;})
+        self.client.post(url, {&quot;rating&quot;: 8, &quot;text&quot;: &quot;Updated thoughts.&quot;})
+        self.assertEqual(Review.objects.count(), 1)
+        self.assertEqual(Review.objects.get().rating, 8)
+        self.assertContains(
+            self.client.get(self.movie.get_absolute_url()), &quot;Updated thoughts.&quot;
+        )
+        self.assertContains(self.client.get(&quot;/profile/&quot;), &quot;Updated thoughts.&quot;)
+
+    def test_watchlist_is_post_only_and_private(self):
+        self.client.force_login(self.user)
+        url = reverse(&quot;toggle_watchlist&quot;, args=[self.movie.pk])
+        self.assertEqual(self.client.get(url).status_code, 405)
+        self.client.post(url)
+        self.assertEqual(Watchlist.objects.filter(user=self.user).count(), 1)
+        other = get_user_model().objects.create_user(
+            &quot;other&quot;, password=&quot;UsefulPassword914!&quot;
+        )
+        self.client.force_login(other)
+        self.assertNotContains(self.client.get(&quot;/profile/&quot;), &quot;Test Film&quot;)
+        self.client.force_login(self.user)
+        self.client.post(url)
+        self.assertFalse(Watchlist.objects.exists())</pre></section><section id="s14"><h2>15 Дүгнэлт ба сайжруулах боломж</h2><p>Энэ ажлаар киноны загварыг зөвхөн статик HTML байлгахгүйгээр Django-ийн өгөгдөл, form болон хэрэглэгчийн session-тэй холбосон. Кино олох, дэлгэрэнгүй мэдээлэл унших, review бичих, үзэх жагсаалтдаа хадгалах гэсэн гол үйлдлүүд нэг урсгалд орсон.</p><p>IMDb-ээс сонгосон watchlist, 1–10 үнэлгээ, хувийн түүхийн санаа болон TMDb-ээс сонгосон search/discover-ийн ялгааг жижиг төсөлд тохируулан хэрэгжүүлсэн. Өөрийн нэмэлтээр бүх хуудсын guide, review picker, зочинд зориулсан watchlist entry, онооны хоёр төрлийн label хийсэн. Ингэснээр боломжуудыг цэснээс олоход илүү ойлгомжтой болсон.</p><p>Цаашид кино олшрох үед pagination, normalized Genre model нэмэх боломжтой. Мөн review moderation, зурагтай ажиллах илүү найдвартай хадгалалт, зөвшөөрөгдсөн API интеграцыг тусдаа ажлаар хийх шаардлагатай. Одоогийн төсөл нь localhost дээр ажиллуулах сургалтын хувилбар юм.</p><p>Сэдэв баталгаажуулсан багш: ____________________. Баталгаажуулсан огноо: ____________________. Эдгээр мэдээллийг багштай тохирсон бодит мэдээллээр бөглөнө.</p></section><section id="s15"><h2>16 Ашигласан материал</h2><p>[1] IMDb Watchlist FAQ. https://help.imdb.com/article/imdb/track-movies-tv/watchlist-faq/G9PA556494DM8YBA</p><p>[2] IMDb How do I submit my rating. https://help.imdb.com/article/imdb/track-movies-tv/how-do-i-submit-my-rating-on-imdb/G9R8NF943K39DQDT</p><p>[3] IMDb Your Profile FAQ. https://help.imdb.com/article/imdb/general-information/faq-for-the-your-profile-feature/GJSRJTR7G24USEPC</p><p>[4] TMDb Finding Data. https://developer.themoviedb.org/docs/finding-data</p><p>[5] TMDb Discover Movie. https://developer.themoviedb.org/reference/discover-movie</p><p>Судалгааны эх сурвалжид хандсан огноо: 2026 оны 11 сарын 11.</p><p>Өөрийн төслийн эх код: config/, movies/, templates/, static/. Кодын жишээ бүрийн доор тухайн файл болон тайлбарыг тэмдэглэсэн. Хураангуйлсан HTML/CSS жишээг тусгайлан нэрлэсэн.</p><p>Figma дизайн файл CineScope: https://www.figma.com/design/FT4aMWFnRsAyiN4wMuvUwM/CineScope?node-id=35-9793</p></section></main></html>

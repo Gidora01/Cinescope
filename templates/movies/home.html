@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+  {% if featured %}
+    <section class="hero"
+             {% if featured.backdrop_url %}style="--backdrop:url('{{ featured.backdrop_url }}')"{% endif %}>
+      <div class="hero-shade"></div>
+      <div class="shell hero-content">
+        <p class="eyebrow"><span class="live-dot"></span> IN THE SPOTLIGHT</p>
+        <p class="hero-kicker">Great stories stay with you.</p>
+        <h1>{{ featured.title }}</h1>
+        <div class="metadata">
+          <span class="gold">★ {{ featured.editorial_rating }} <small>/ 10 editorial</small></span>
+          <span>{{ featured.release_year }}</span>
+          <span>{{ featured.runtime }} min</span>
+          <span>{{ featured.genre_list.0 }}</span>
+        </div>
+        <p class="hero-description">{{ featured.synopsis|truncatewords:35 }}</p>
+        <div class="actions">
+          <a class="button" href="{{ featured.get_absolute_url }}">Explore film <span>↗</span></a>
+          <a class="button secondary" href="{% url 'browse' %}">Find your next favorite</a>
+        </div>
+        <div class="hero-bottom">
+          <span>THE FRAME SELECTION</span>
+          <span>01 <i>―</i> A different perspective.</span>
+        </div>
+      </div>
+    </section>
+  {% endif %}
+  <div class="shell home-sections">
+    <section>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE CONVERSATION STARTS HERE</p>
+          <h2>Trending now<span class="gold">.</span></h2>
+        </div>
+        <a href="{% url 'browse' %}">All films ↗</a>
+      </div>
+      <div class="movie-grid">
+        {% for movie in trending %}
+          {% include "movies/_card.html" %}
+        {% empty %}
+          <p class="empty">No films yet. Run the seed command to start exploring.</p>
+        {% endfor %}
+      </div>
+    </section>
+    <section>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">WORTH EVERY MINUTE</p>
+          <h2>Top rated</h2>
+        </div>
+        <a href="{% url 'browse' %}">Explore the collection ↗</a>
+      </div>
+      <div class="movie-grid">
+        {% for movie in top_rated %}
+          {% include "movies/_card.html" %}
+        {% endfor %}
+      </div>
+      <p class="caption">★ Scores on film cards are editorial scores. Community ratings appear on each film page.</p>
+    </section>
+    <section>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">AFTER THE CREDITS</p>
+          <h2>Recent reviews</h2>
+        </div>
+      </div>
+      <div class="review-grid">
+        {% for review in recent_reviews %}
+          {% include "movies/_review.html" with show_movie=True %}
+        {% empty %}
+          <div class="empty">
+            A great film deserves a conversation. Open a film and be the first to review it.
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+{% endblock %}

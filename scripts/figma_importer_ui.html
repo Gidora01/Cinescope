@@ -1,0 +1,24 @@
+<!doctype html><html lang="mn"><meta charset="utf-8">
+<style>*{box-sizing:border-box}body{font:13px/1.6 Arial,sans-serif;background:#121212;color:#f5f5f5;padding:22px;margin:0}h1{font-size:25px;margin:0 0 12px;color:#f5c518}p{color:#a0a0a0}select,button{width:100%;padding:12px;border:1px solid #444;border-radius:4px;background:#1e1e1e;color:#f5f5f5;font:inherit;margin-top:8px}button{background:#f5c518;color:#121212;border:0;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:default}.check{display:flex;gap:10px;margin:18px 0}#status{white-space:pre-line;overflow-wrap:anywhere;font-size:12px;max-height:90px;overflow:auto}.close{background:transparent;color:#a0a0a0;padding:6px}</style>
+<h1>FRAME → Figma</h1><p>10 desktop дэлгэц.<br>Текст, киноны зураг, дүрс тусдаа засварлагдана.</p>
+<label for="scope">Импортлох хувилбар</label><select id="scope"><option value="desktop">10 desktop screens</option></select>
+<label class="check"><input id="prototype" type="checkbox" checked> Prototype navigation холбоос нэмэх</label>
+<button id="import">Import editable screens</button><p id="status" role="status">Одоогийн page дээр шинэ frame нэмнэ. Өмнөх контентыг өөрчлөхгүй.</p><button class="close" id="close">Close</button>
+<script>
+const data=/* EXPORT_DATA */{};
+const button=document.querySelector('#import');
+button.onclick=()=>{
+  const scope=document.querySelector('#scope').value;
+  const screens=data.screens.filter(screen=>scope==='all'||screen.viewport===scope);
+  button.disabled=true;document.querySelector('#status').textContent='Импортлож байна…';
+  parent.postMessage({pluginMessage:{type:'import',screens,assets:data.assets,prototype:document.querySelector('#prototype').checked}},'*');
+};
+document.querySelector('#close').onclick=()=>parent.postMessage({pluginMessage:{type:'close'}},'*');
+onmessage=event=>{
+  const message=event.data.pluginMessage;if(!message)return;
+  const status=document.querySelector('#status');
+  if(message.type==='progress')status.textContent=message.text;
+  if(message.type==='complete'){status.textContent=`Дууслаа: ${message.report.length} editable frame нэмэгдлээ. Figma Layers самбараас Text/Image/Shape layer-уудаа засварлана.`;if(message.warnings?.length)status.textContent+=`\n${message.warnings.length} prototype холбоос алгассан. Дизайнууд амжилттай импортлогдсон.`;button.textContent='Imported ✓';}
+  if(message.type==='error'){status.textContent='Алдаа: '+message.text;button.disabled=false;}
+};
+</script></html>

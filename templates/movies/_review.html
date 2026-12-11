@@ -1,0 +1,18 @@
+<article class="review-card">
+  <div class="review-meta">
+    <span class="avatar">{{ review.user.username|first|upper }}</span>
+    <div>
+      <strong>{{ review.user.username }}</strong><small>{{ review.created_at|date:'M j, Y' }}</small>
+    </div>
+    <span class="review-score">★ {{ review.rating }}<small>/10</small></span>
+  </div>
+  {% if show_movie %}
+    <h3><a href="{{ review.movie.get_absolute_url }}">{{ review.movie.title }} ↗</a></h3>
+  {% endif %}
+  {% if review.mood %}
+    <span class="mood-tag mood-{{ review.mood }}" title="Detected by AI sentiment analysis">
+      {% if review.mood == "positive" %}😊 Positive{% elif review.mood == "negative" %}😞 Negative{% else %}😐 Neutral{% endif %}
+    </span>
+  {% endif %}
+  <p class="review-text">{{ review.text|linebreaksbr }}</p>
+</article>

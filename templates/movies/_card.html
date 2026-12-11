@@ -1,0 +1,17 @@
+<article class="movie-card" data-title="{{ movie.title|lower }}">
+  <a href="{{ movie.get_absolute_url }}" class="poster-link">
+    {% if movie.poster_url %}
+      <img src="{{ movie.poster_url }}"
+           alt="{{ movie.title }} poster"
+           loading="lazy"
+           width="400"
+           height="600">
+    {% else %}
+      <div class="poster-placeholder">{{ movie.title }}</div>
+    {% endif %}
+    <span class="score" title="Editorial score">★ {{ movie.editorial_rating|floatformat:1 }}</span>
+    <span class="poster-action">Explore film ↗</span>
+  </a>
+  <h3><a href="{{ movie.get_absolute_url }}">{{ movie.title }}</a></h3>
+  <p>{{ movie.release_year }} <span>·</span> {{ movie.genre_list.0 }}</p>
+</article>

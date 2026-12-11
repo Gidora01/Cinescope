@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}
+  Explore every page · Frame
+{% endblock %}
+{% block content %}
+  <div class="shell page">
+    <p class="eyebrow">FIND YOUR WAY AROUND</p>
+    <h1>Your guide to Frame<span class="gold">.</span></h1>
+    <p class="lede">Discover a story, take a closer look, and make it part of your collection. Every screen is connected below.</p>
+    <div class="page-map">
+      <a class="page-tile" href="{% url 'home' %}"><span>01 / DISCOVER</span>
+        <h2>Home ↗</h2>
+        <p>The spotlight film, trending picks and recent community reviews.</p>
+      </a>
+      <a class="page-tile" href="{% url 'browse' %}"><span>02 / EXPLORE</span>
+        <h2>Browse films ↗</h2>
+        <p>Search the collection by title, director or cast, then filter by genre.</p>
+      </a>
+      {% if navigation_movie %}
+        <a class="page-tile"
+           href="{{ navigation_movie.get_absolute_url }}"><span>03 / LOOK CLOSER</span>
+          <h2>Movie detail ↗</h2>
+          <p>Read the story, discover the cast and explore community ratings.</p>
+        </a>
+      {% endif %}
+      <a class="page-tile" href="{% url 'review_picker' %}"><span>04 / SHARE</span>
+        <h2>Write a review ↗</h2>
+        <p>Pick a film, sign in, then submit a score and a written review.</p>
+      </a>
+      <a class="page-tile" href="{% url 'profile' %}"><span>05 / COLLECT</span>
+        <h2>My watchlist ↗</h2>
+        <p>Your saved films, account summary and review history. Sign in to see your collection.</p>
+      </a>
+      <a class="page-tile" href="{% url 'login' %}"><span>06 / WELCOME BACK</span>
+        <h2>Sign in ↗</h2>
+        <p>Continue with your account and return to your next great watch.</p>
+      </a>
+      <a class="page-tile" href="{% url 'register' %}"><span>07 / GET STARTED</span>
+        <h2>Join Frame ↗</h2>
+        <p>Create an account to save films and share your perspective.</p>
+      </a>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,39 @@
+Frame validation — 2026-11-11
+
+python manage.py check
+System check identified no issues (0 silenced).
+
+python manage.py makemigrations --check --dry-run
+No changes detected.
+
+python manage.py test
+Found 6 tests.
+Ran 6 tests in 11.972s
+OK
+
+Coverage: public routes and filters; review auth/create/update/invalid score;
+watchlist POST-only and user isolation; registration and POST logout;
+all-page navigation and guest profile; escaped review text and CSRF.
+
+Browser visual QA: NOT COMPLETED. Browser automation was stopped because it
+could not determine the active browser URL reliably. Manual responsive checks
+are listed in HANDOFF.md.
+
+Figma native file/prototype: NOT CREATED. Plugin is not connected. The editable
+SVG import kit and local design preview do not replace a native Figma file.
+
+Teacher topic approval: requires the student's teacher; not established here.
+
+node --check static/js/app.js
+Passed (exit code 0).
+
+Clean archive bootstrap verification:
+Archive CRC check passed. Extracted to a separate workspace directory.
+check: PASS
+migrate --noinput: PASS
+seed_movies run twice: PASS, still exactly 9 movies
+8 public pages render: PASS
+Review editor redirects guests to sign-in: PASS
+Archive excludes local db.sqlite3 and .build-deps: PASS
+
+PDF report: 22 pages generated and rendered; page images reviewed for layout.

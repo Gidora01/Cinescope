@@ -1,0 +1,9 @@
+{
+  "screens": 10,
+  "layers": 675,
+  "textLayers": 413,
+  "imageLayers": 36,
+  "assets": 10,
+  "source": "Frame Django templates and demo movie seed data; reconstructed layout, not DOM capture",
+  "figmaExecuted": false
+}
