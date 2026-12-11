@@ -92,6 +92,10 @@ if DATABASE_URL:
     }
     if not DEBUG:
         database_options.setdefault("sslmode", "require")
+    transaction_pooler = database_url.port == 6543
+    if transaction_pooler:
+        # Supabase's transaction pooler doesn't support prepared statements.
+        database_options["prepare_threshold"] = None
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
@@ -100,7 +104,9 @@ if DATABASE_URL:
             "PASSWORD": unquote(database_url.password or ""),
             "HOST": database_url.hostname or "",
             "PORT": str(database_url.port or ""),
-            "CONN_MAX_AGE": 600,
+            # Vercel functions are short-lived; avoid stale persistent sockets.
+            "CONN_MAX_AGE": 0 if os.environ.get("VERCEL") else 600,
+            "DISABLE_SERVER_SIDE_CURSORS": transaction_pooler,
             "OPTIONS": database_options,
         }
     }
